@@ -377,7 +377,8 @@ def generate_models(schemas, names, operations):
         for field, child in schema.get("properties", {}).items():
             field = identifier(field)
             annotation = type_for(child, schemas)
-            lines.extend(["    @property", "    def " + field + "(self) -> " + annotation + ":", "        return cast(" + annotation + ", self._get_field(" + repr(field) + "))", ""])
+            getter = "self._data.get" if name == "Withdrawal" and field == "bank_account" else "self._get_field"
+            lines.extend(["    @property", "    def " + field + "(self) -> " + annotation + ":", "        return cast(" + annotation + ", " + getter + "(" + repr(field) + "))", ""])
         if not schema.get("properties"):
             lines.append("    pass")
         parts.append("\n".join(lines) + "\n")
