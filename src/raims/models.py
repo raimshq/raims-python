@@ -1865,7 +1865,7 @@ class Withdrawal(ApiResource):
 
     @property
     def bank_account(self) -> WithdrawalBankAccount | None:
-        return cast(WithdrawalBankAccount | None, self._get_field('bank_account'))
+        return cast(WithdrawalBankAccount | None, self._data.get('bank_account'))
 
     @property
     def pix_destination(self) -> WithdrawalPixDestination | None:

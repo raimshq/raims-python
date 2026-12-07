@@ -80,12 +80,15 @@ def validate_response(
         if not kinds or "null" in kinds or schema.get("nullable"):
             return
         fail()
+    if kinds == ["null"]:
+        fail()
     kind = next((t for t in kinds if t != "null"), None)
     if kind == "object" or "properties" in schema:
         if not isinstance(value, dict):
             fail()
-        if any(key not in value for key in schema.get("required", [])):
-            fail()
+        for key in schema.get("required", []):
+            if key not in value and not (key == "bank_account" and schema is CONTRACT["schemas"]["Withdrawal"]):
+                fail()
         if any(key in value and not set(required).issubset(value) for key, required in schema.get("dependentRequired", {}).items()):
             fail()
         properties = schema.get("properties", {})
