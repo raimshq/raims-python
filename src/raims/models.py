@@ -1864,10 +1864,6 @@ class Withdrawal(ApiResource):
         return cast(WithdrawalFailureReason | None, self._get_field('failure_reason'))
 
     @property
-    def bank_account(self) -> WithdrawalBankAccount | None:
-        return cast(WithdrawalBankAccount | None, self._data.get('bank_account'))
-
-    @property
     def pix_destination(self) -> WithdrawalPixDestination | None:
         return cast(WithdrawalPixDestination | None, self._get_field('pix_destination'))
 
@@ -1886,19 +1882,6 @@ class Withdrawal(ApiResource):
     @property
     def canceled_at(self) -> int | None:
         return cast(int | None, self._get_field('canceled_at'))
-
-class WithdrawalBankAccount(ApiResource):
-    @property
-    def bank_code(self) -> str:
-        return cast(str, self._get_field('bank_code'))
-
-    @property
-    def branch(self) -> str | None:
-        return cast(str | None, self._get_field('branch'))
-
-    @property
-    def account_number_masked(self) -> str | None:
-        return cast(str | None, self._get_field('account_number_masked'))
 
 class WithdrawalDestination(ApiResource):
     @property

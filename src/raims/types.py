@@ -24,8 +24,8 @@ class CreateChargeRequest(_CreateChargeRequestRequired, total=False):
     description: str | None
     send_email: bool
     create_checkout: bool
-    success_redirect_url: str | None
-    cancel_redirect_url: str | None
+    success_redirect_url: None | str
+    cancel_redirect_url: None | str
     payment_method_types: Sequence[Literal[1, 2]] | None
     external_reference: str | None
     metadata: dict[str, str | None] | None
@@ -70,8 +70,8 @@ class _CreatePaymentLinkRequestRequired(TypedDict):
     charge_id: str
 
 class CreatePaymentLinkRequest(_CreatePaymentLinkRequestRequired, total=False):
-    success_redirect_url: str | None
-    cancel_redirect_url: str | None
+    success_redirect_url: None | str
+    cancel_redirect_url: None | str
     payment_method_types: Sequence[Literal[1, 2]] | None
 
 class _CreateRefundRequestRequired(TypedDict):
@@ -169,8 +169,8 @@ class UpdateCustomerRequest(TypedDict, total=False):
 
 class UpdatePaymentLinkRequest(TypedDict, total=False):
     is_active: bool
-    success_redirect_url: str | None
-    cancel_redirect_url: str | None
+    success_redirect_url: None | str
+    cancel_redirect_url: None | str
     clear_success_redirect_url: bool
     clear_cancel_redirect_url: bool
     payment_method_types: Sequence[Literal[1, 2]] | None
@@ -178,7 +178,7 @@ class UpdatePaymentLinkRequest(TypedDict, total=False):
 class UpdateWebhookRequest(TypedDict, total=False):
     name: str
     url: str
-    events: Sequence[str]
+    events: Sequence[Literal['charge.created', 'charge.paid', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'charge.updated', 'charge.expired', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'charge.payment_instructions_available', 'charge.payment_instructions_failed', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed']]
     is_active: bool
 
 class UpdateChargeParams(TypedDict, total=False):
@@ -217,8 +217,8 @@ class CreateChargeParams(_CreateChargeParamsRequired, total=False):
     description: str | None
     send_email: bool
     create_checkout: bool
-    success_redirect_url: str | None
-    cancel_redirect_url: str | None
+    success_redirect_url: None | str
+    cancel_redirect_url: None | str
     payment_method_types: Sequence[Literal[1, 2]] | None
     external_reference: str | None
     metadata: dict[str, str | None] | None
@@ -337,8 +337,8 @@ class _CreatePaymentLinkParamsRequired(TypedDict):
     charge_id: str
 
 class CreatePaymentLinkParams(_CreatePaymentLinkParamsRequired, total=False):
-    success_redirect_url: str | None
-    cancel_redirect_url: str | None
+    success_redirect_url: None | str
+    cancel_redirect_url: None | str
     payment_method_types: Sequence[Literal[1, 2]] | None
 
 class ListPaymentLinksParams(TypedDict, total=False):
@@ -349,8 +349,8 @@ class ListPaymentLinksParams(TypedDict, total=False):
 
 class UpdatePaymentLinkParams(TypedDict, total=False):
     is_active: bool
-    success_redirect_url: str | None
-    cancel_redirect_url: str | None
+    success_redirect_url: None | str
+    cancel_redirect_url: None | str
     clear_success_redirect_url: bool
     clear_cancel_redirect_url: bool
     payment_method_types: Sequence[Literal[1, 2]] | None
@@ -409,7 +409,7 @@ class ListWebhookDeliveriesParams(TypedDict, total=False):
     after: str
     before: str
     webhook_id: str
-    event_type: str
+    event_type: Literal['charge.created', 'charge.updated', 'charge.paid', 'charge.expired', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'webhook.test', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed', 'charge.payment_instructions_available', 'charge.payment_instructions_failed']
     event_id: str
     status: Literal['pending', 'processing', 'delivered', 'failed', 'canceled']
     created_gte: int
@@ -430,7 +430,7 @@ class ListWebhookEventsParams(TypedDict, total=False):
     page_size: int
     after: str
     before: str
-    event_type: str
+    event_type: Literal['charge.created', 'charge.updated', 'charge.paid', 'charge.expired', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'webhook.test', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed', 'charge.payment_instructions_available', 'charge.payment_instructions_failed']
     resource_id: str
     created_gte: int
     created_lte: int
@@ -457,7 +457,7 @@ class CreateWebhookParams(_CreateWebhookParamsRequired, total=False):
 class UpdateWebhookParams(TypedDict, total=False):
     name: str
     url: str
-    events: Sequence[str]
+    events: Sequence[Literal['charge.created', 'charge.paid', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'charge.updated', 'charge.expired', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'charge.payment_instructions_available', 'charge.payment_instructions_failed', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed']]
     is_active: bool
 
 class RotateWebhookSecretParams(TypedDict, total=False):
