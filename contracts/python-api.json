@@ -2144,36 +2144,6 @@
       "value": "'pix'",
       "annotation": "Final"
     },
-    "raims.enum_values.BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-      "kind": "constant_or_alias",
-      "value": "'boleto'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-      "kind": "constant_or_alias",
-      "value": "'credit_card'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-      "kind": "constant_or_alias",
-      "value": "'debit'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-      "kind": "constant_or_alias",
-      "value": "'pix'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-      "kind": "constant_or_alias",
-      "value": "'production'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-      "kind": "constant_or_alias",
-      "value": "'sandbox'",
-      "annotation": "Final"
-    },
     "raims.enum_values.BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -2200,36 +2170,6 @@
       "annotation": "Final"
     },
     "raims.enum_values.BOLETO_COMPENSATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-      "kind": "constant_or_alias",
-      "value": "'sandbox'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-      "kind": "constant_or_alias",
-      "value": "'boleto'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-      "kind": "constant_or_alias",
-      "value": "'credit_card'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-      "kind": "constant_or_alias",
-      "value": "'debit'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-      "kind": "constant_or_alias",
-      "value": "'pix'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-      "kind": "constant_or_alias",
-      "value": "'production'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
       "kind": "constant_or_alias",
       "value": "'sandbox'",
       "annotation": "Final"
@@ -2874,19 +2814,9 @@
       "value": "'balance.hold.released'",
       "annotation": "Final"
     },
-    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_AVAILABLE": {
-      "kind": "constant_or_alias",
-      "value": "'boleto.available'",
-      "annotation": "Final"
-    },
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_COMPENSATED": {
       "kind": "constant_or_alias",
       "value": "'boleto.compensated'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_ISSUANCE_FAILED": {
-      "kind": "constant_or_alias",
-      "value": "'boleto.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_OVERPAYMENT_RECEIVED": {
@@ -2992,16 +2922,6 @@
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_UPDATED": {
       "kind": "constant_or_alias",
       "value": "'payment_link.updated'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_AVAILABLE": {
-      "kind": "constant_or_alias",
-      "value": "'pix.available'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_ISSUANCE_FAILED": {
-      "kind": "constant_or_alias",
-      "value": "'pix.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_REFUND_RECEIVED": {
@@ -3504,66 +3424,6 @@
       "value": "'sandbox'",
       "annotation": "Final"
     },
-    "raims.enum_values.PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-      "kind": "constant_or_alias",
-      "value": "'boleto'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-      "kind": "constant_or_alias",
-      "value": "'credit_card'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-      "kind": "constant_or_alias",
-      "value": "'debit'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-      "kind": "constant_or_alias",
-      "value": "'pix'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-      "kind": "constant_or_alias",
-      "value": "'production'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-      "kind": "constant_or_alias",
-      "value": "'sandbox'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
-      "kind": "constant_or_alias",
-      "value": "'boleto'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD": {
-      "kind": "constant_or_alias",
-      "value": "'credit_card'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT": {
-      "kind": "constant_or_alias",
-      "value": "'debit'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
-      "kind": "constant_or_alias",
-      "value": "'pix'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
-      "kind": "constant_or_alias",
-      "value": "'production'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX": {
-      "kind": "constant_or_alias",
-      "value": "'sandbox'",
-      "annotation": "Final"
-    },
     "raims.enum_values.PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -3989,6 +3849,201 @@
       "value": "1",
       "annotation": "Final"
     },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_ACCOUNT_RESTORED": {
+      "kind": "constant_or_alias",
+      "value": "'account.restored'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BALANCE_HOLD_CREATED": {
+      "kind": "constant_or_alias",
+      "value": "'balance.hold.created'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BALANCE_HOLD_RELEASED": {
+      "kind": "constant_or_alias",
+      "value": "'balance.hold.released'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_COMPENSATED": {
+      "kind": "constant_or_alias",
+      "value": "'boleto.compensated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_OVERPAYMENT_RECEIVED": {
+      "kind": "constant_or_alias",
+      "value": "'boleto.overpayment_received'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_PARTIAL_SETTLEMENT_DETECTED": {
+      "kind": "constant_or_alias",
+      "value": "'boleto.partial_settlement_detected'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_CANCELED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.canceled'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_CREATED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.created'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_EXPIRED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.expired'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_FULLY_REFUNDED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.fully_refunded'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAID": {
+      "kind": "constant_or_alias",
+      "value": "'charge.paid'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PARTIALLY_REFUNDED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.partially_refunded'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE": {
+      "kind": "constant_or_alias",
+      "value": "'charge.payment_instructions_available'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAYMENT_INSTRUCTIONS_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.payment_instructions_failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_UPDATED": {
+      "kind": "constant_or_alias",
+      "value": "'charge.updated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_CREATED": {
+      "kind": "constant_or_alias",
+      "value": "'customer.created'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_DELETED": {
+      "kind": "constant_or_alias",
+      "value": "'customer.deleted'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_UPDATED": {
+      "kind": "constant_or_alias",
+      "value": "'customer.updated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_CLOSED": {
+      "kind": "constant_or_alias",
+      "value": "'dispute.closed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_FUNDS_DEBITED": {
+      "kind": "constant_or_alias",
+      "value": "'dispute.funds_debited'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_OPENED": {
+      "kind": "constant_or_alias",
+      "value": "'dispute.opened'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_UPDATED": {
+      "kind": "constant_or_alias",
+      "value": "'dispute.updated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_CREATED": {
+      "kind": "constant_or_alias",
+      "value": "'payment_link.created'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_UPDATED": {
+      "kind": "constant_or_alias",
+      "value": "'payment_link.updated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_REFUND_RECEIVED": {
+      "kind": "constant_or_alias",
+      "value": "'pix_refund.received'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'refund.accepted'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_COMPLETED": {
+      "kind": "constant_or_alias",
+      "value": "'refund.completed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'refund.failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_RECONCILIATION_REQUIRED": {
+      "kind": "constant_or_alias",
+      "value": "'refund.reconciliation_required'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_REQUESTED": {
+      "kind": "constant_or_alias",
+      "value": "'refund.requested'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_STATEMENT_CREATED": {
+      "kind": "constant_or_alias",
+      "value": "'statement.created'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_TED_RECEIVED": {
+      "kind": "constant_or_alias",
+      "value": "'ted.received'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'withdrawal.accepted'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED": {
+      "kind": "constant_or_alias",
+      "value": "'withdrawal.automatic_settings_changed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_COMPLETED": {
+      "kind": "constant_or_alias",
+      "value": "'withdrawal.completed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_DESTINATION_CHANGED": {
+      "kind": "constant_or_alias",
+      "value": "'withdrawal.destination_changed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'withdrawal.failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_REQUESTED": {
+      "kind": "constant_or_alias",
+      "value": "'withdrawal.requested'",
+      "annotation": "Final"
+    },
     "raims.enum_values.WEBHOOK_CREATED_DISABLED_REASON_CONTINUOUS_FAILURE": {
       "kind": "constant_or_alias",
       "value": "'continuous_failure'",
@@ -4049,19 +4104,9 @@
       "value": "'balance.hold.released'",
       "annotation": "Final"
     },
-    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_AVAILABLE": {
-      "kind": "constant_or_alias",
-      "value": "'boleto.available'",
-      "annotation": "Final"
-    },
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_COMPENSATED": {
       "kind": "constant_or_alias",
       "value": "'boleto.compensated'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_ISSUANCE_FAILED": {
-      "kind": "constant_or_alias",
-      "value": "'boleto.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_OVERPAYMENT_RECEIVED": {
@@ -4167,16 +4212,6 @@
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PAYMENT_LINK_UPDATED": {
       "kind": "constant_or_alias",
       "value": "'payment_link.updated'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PIX_AVAILABLE": {
-      "kind": "constant_or_alias",
-      "value": "'pix.available'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PIX_ISSUANCE_FAILED": {
-      "kind": "constant_or_alias",
-      "value": "'pix.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PIX_REFUND_RECEIVED": {
@@ -4364,21 +4399,6 @@
       "value": "'CNPJ'",
       "annotation": "Final"
     },
-    "raims.enum_values.WITHDRAWAL_DESTINATION_KEY_TYPE_EMAIL": {
-      "kind": "constant_or_alias",
-      "value": "'EMAIL'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WITHDRAWAL_DESTINATION_KEY_TYPE_EVP": {
-      "kind": "constant_or_alias",
-      "value": "'EVP'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WITHDRAWAL_DESTINATION_KEY_TYPE_PHONE": {
-      "kind": "constant_or_alias",
-      "value": "'PHONE'",
-      "annotation": "Final"
-    },
     "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -4404,11 +4424,6 @@
       "value": "'ABOVE_MAXIMUM_WITHDRAWAL'",
       "annotation": "Final"
     },
-    "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_BANK_ACCOUNT_UNAVAILABLE": {
-      "kind": "constant_or_alias",
-      "value": "'BANK_ACCOUNT_UNAVAILABLE'",
-      "annotation": "Final"
-    },
     "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_BANK_PROCESSING_FAILURE": {
       "kind": "constant_or_alias",
       "value": "'BANK_PROCESSING_FAILURE'",
@@ -4417,11 +4432,6 @@
     "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_BANK_TIMEOUT": {
       "kind": "constant_or_alias",
       "value": "'BANK_TIMEOUT'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_BANK_UNSUPPORTED": {
-      "kind": "constant_or_alias",
-      "value": "'BANK_UNSUPPORTED'",
       "annotation": "Final"
     },
     "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_BELOW_MINIMUM_WITHDRAWAL": {
@@ -4449,14 +4459,9 @@
       "value": "'INTERNAL_ERROR'",
       "annotation": "Final"
     },
-    "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_INVALID_ACCOUNT_TYPE": {
+    "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_INVALID_PIX_DESTINATION": {
       "kind": "constant_or_alias",
-      "value": "'INVALID_ACCOUNT_TYPE'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_INVALID_BANK_ACCOUNT": {
-      "kind": "constant_or_alias",
-      "value": "'INVALID_BANK_ACCOUNT'",
+      "value": "'INVALID_PIX_DESTINATION'",
       "annotation": "Final"
     },
     "raims.enum_values.WITHDRAWAL_FAILURE_REASON_CODE_RISK_POLICY_REJECTED": {
@@ -4482,21 +4487,6 @@
     "raims.enum_values.WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_CNPJ": {
       "kind": "constant_or_alias",
       "value": "'CNPJ'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EMAIL": {
-      "kind": "constant_or_alias",
-      "value": "'EMAIL'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EVP": {
-      "kind": "constant_or_alias",
-      "value": "'EVP'",
-      "annotation": "Final"
-    },
-    "raims.enum_values.WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_PHONE": {
-      "kind": "constant_or_alias",
-      "value": "'PHONE'",
       "annotation": "Final"
     },
     "raims.enum_values.WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
@@ -16460,19 +16450,6 @@
       "deleter": null,
       "readonly": true
     },
-    "raims.models.Withdrawal.bank_account": {
-      "kind": "property",
-      "getter": {
-        "kind": "method",
-        "binding": "instance",
-        "parameters": [],
-        "return": "WithdrawalBankAccount | None",
-        "decorators": []
-      },
-      "setter": null,
-      "deleter": null,
-      "readonly": true
-    },
     "raims.models.Withdrawal.canceled_at": {
       "kind": "property",
       "getter": {
@@ -16617,121 +16594,6 @@
       "readonly": true
     },
     "raims.models.Withdrawal.to_dict": {
-      "kind": "method",
-      "binding": "instance",
-      "parameters": [],
-      "return": "dict[str, Any]",
-      "decorators": []
-    },
-    "raims.models.WithdrawalBankAccount": {
-      "kind": "class",
-      "bases": [
-        "raims._resource.ApiResource"
-      ],
-      "keywords": {},
-      "decorators": []
-    },
-    "raims.models.WithdrawalBankAccount.__getitem__": {
-      "kind": "method",
-      "binding": "instance",
-      "parameters": [
-        {
-          "name": "name",
-          "kind": "positional_or_keyword",
-          "annotation": "str",
-          "default": null
-        }
-      ],
-      "return": "Any",
-      "decorators": []
-    },
-    "raims.models.WithdrawalBankAccount.__init__": {
-      "kind": "method",
-      "binding": "instance",
-      "parameters": [
-        {
-          "name": "data",
-          "kind": "positional_or_keyword",
-          "annotation": "Mapping[str, Any]",
-          "default": null
-        },
-        {
-          "name": "last_response",
-          "kind": "keyword_only",
-          "annotation": "LastResponse | None",
-          "default": "None"
-        }
-      ],
-      "return": "None",
-      "decorators": []
-    },
-    "raims.models.WithdrawalBankAccount.__iter__": {
-      "kind": "method",
-      "binding": "instance",
-      "parameters": [],
-      "return": "Iterator[str]",
-      "decorators": []
-    },
-    "raims.models.WithdrawalBankAccount.__len__": {
-      "kind": "method",
-      "binding": "instance",
-      "parameters": [],
-      "return": "int",
-      "decorators": []
-    },
-    "raims.models.WithdrawalBankAccount.account_number_masked": {
-      "kind": "property",
-      "getter": {
-        "kind": "method",
-        "binding": "instance",
-        "parameters": [],
-        "return": "str | None",
-        "decorators": []
-      },
-      "setter": null,
-      "deleter": null,
-      "readonly": true
-    },
-    "raims.models.WithdrawalBankAccount.bank_code": {
-      "kind": "property",
-      "getter": {
-        "kind": "method",
-        "binding": "instance",
-        "parameters": [],
-        "return": "str",
-        "decorators": []
-      },
-      "setter": null,
-      "deleter": null,
-      "readonly": true
-    },
-    "raims.models.WithdrawalBankAccount.branch": {
-      "kind": "property",
-      "getter": {
-        "kind": "method",
-        "binding": "instance",
-        "parameters": [],
-        "return": "str | None",
-        "decorators": []
-      },
-      "setter": null,
-      "deleter": null,
-      "readonly": true
-    },
-    "raims.models.WithdrawalBankAccount.last_response": {
-      "kind": "property",
-      "getter": {
-        "kind": "method",
-        "binding": "instance",
-        "parameters": [],
-        "return": "LastResponse | None",
-        "decorators": []
-      },
-      "setter": null,
-      "deleter": null,
-      "readonly": true
-    },
-    "raims.models.WithdrawalBankAccount.to_dict": {
       "kind": "method",
       "binding": "instance",
       "parameters": [],
@@ -21954,7 +21816,7 @@
     },
     "raims.types.CreateChargeParams.cancel_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -22014,7 +21876,7 @@
     },
     "raims.types.CreateChargeParams.success_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -22043,7 +21905,7 @@
     },
     "raims.types.CreateChargeRequest.cancel_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -22103,7 +21965,7 @@
     },
     "raims.types.CreateChargeRequest.success_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -22456,7 +22318,7 @@
     },
     "raims.types.CreatePaymentLinkParams.cancel_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -22474,7 +22336,7 @@
     },
     "raims.types.CreatePaymentLinkParams.success_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -22491,7 +22353,7 @@
     },
     "raims.types.CreatePaymentLinkRequest.cancel_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -22509,7 +22371,7 @@
     },
     "raims.types.CreatePaymentLinkRequest.success_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -23279,7 +23141,7 @@
     },
     "raims.types.ListWebhookDeliveriesParams.event_type": {
       "kind": "field",
-      "annotation": "str",
+      "annotation": "Literal['charge.created', 'charge.updated', 'charge.paid', 'charge.expired', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'webhook.test', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed', 'charge.payment_instructions_available', 'charge.payment_instructions_failed']",
       "default": null,
       "required": false
     },
@@ -23367,7 +23229,7 @@
     },
     "raims.types.ListWebhookEventsParams.event_type": {
       "kind": "field",
-      "annotation": "str",
+      "annotation": "Literal['charge.created', 'charge.updated', 'charge.paid', 'charge.expired', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'webhook.test', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed', 'charge.payment_instructions_available', 'charge.payment_instructions_failed']",
       "default": null,
       "required": false
     },
@@ -24060,7 +23922,7 @@
     },
     "raims.types.UpdatePaymentLinkParams.cancel_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -24090,7 +23952,7 @@
     },
     "raims.types.UpdatePaymentLinkParams.success_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -24107,7 +23969,7 @@
     },
     "raims.types.UpdatePaymentLinkRequest.cancel_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -24137,7 +23999,7 @@
     },
     "raims.types.UpdatePaymentLinkRequest.success_redirect_url": {
       "kind": "field",
-      "annotation": "str | None",
+      "annotation": "None | str",
       "default": null,
       "required": false
     },
@@ -24154,7 +24016,7 @@
     },
     "raims.types.UpdateWebhookParams.events": {
       "kind": "field",
-      "annotation": "Sequence[str]",
+      "annotation": "Sequence[Literal['charge.created', 'charge.paid', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'charge.updated', 'charge.expired', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'charge.payment_instructions_available', 'charge.payment_instructions_failed', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed']]",
       "default": null,
       "required": false
     },
@@ -24189,7 +24051,7 @@
     },
     "raims.types.UpdateWebhookRequest.events": {
       "kind": "field",
-      "annotation": "Sequence[str]",
+      "annotation": "Sequence[Literal['charge.created', 'charge.paid', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'charge.updated', 'charge.expired', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'charge.payment_instructions_available', 'charge.payment_instructions_failed', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed']]",
       "default": null,
       "required": false
     },

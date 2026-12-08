@@ -87,7 +87,7 @@ def validate_response(
         if not isinstance(value, dict):
             fail()
         for key in schema.get("required", []):
-            if key not in value and not (key == "bank_account" and schema is CONTRACT["schemas"]["Withdrawal"]):
+            if key not in value:
                 fail()
         if any(key in value and not set(required).issubset(value) for key, required in schema.get("dependentRequired", {}).items()):
             fail()

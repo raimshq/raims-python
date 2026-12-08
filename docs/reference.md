@@ -142,8 +142,8 @@ Create a new charge. The `params` argument is required.
 | `description` | `str \| None` | No | Charge description. You may leave this field empty. |
 | `send_email` | `bool` | No | With true, requests delivery of the charge to the customer's email address and generates checkout_url. For pending accounts, the customer must use the account's primary email address. Outside that condition, a missing or invalid email prevents delivery but still allows charge creation when there is no direct boleto issuance. Direct boleto requires a valid email even with false. The response does not confirm message delivery. |
 | `create_checkout` | `bool` | No | With true, generates the link returned in checkout_url without requiring a return URL or requesting email delivery. With false, the link is still generated when send_email is true or a return URL is supplied. |
-| `success_redirect_url` | `str \| None` | No | HTTPS URL on your website for returning after confirmed payment. Redirection does not prove payment; retrieve the charge to confirm it. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
-| `cancel_redirect_url` | `str \| None` | No | HTTPS URL on your website for the payer to return from checkout. Returning does not cancel the charge, Pix, or boleto. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
+| `success_redirect_url` | `None \| str` | No | HTTPS URL on your website for returning after confirmed payment. Redirection does not prove payment; retrieve the charge to confirm it. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
+| `cancel_redirect_url` | `None \| str` | No | HTTPS URL on your website for the payer to return from checkout. Returning does not cancel the charge, Pix, or boleto. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
 | `payment_method_types` | `Sequence[Literal[1, 2]] \| None` | No | Allowed methods for the charge: 1 for Pix and 2 for boleto. Omission or null uses the inherited checkout settings. Supply a list without duplicates. A custom configuration replaces the account default; a link configuration can only restrict that list. Combine with payment_method omitted or set to 0. |
 | `external_reference` | `str \| None` | No | Order or charge reference in your system. Null, empty text, or whitespace leaves it without a reference. It may be repeated and does not prevent duplicate charges. It differs from the reference on the customer record. |
 | `metadata` | `dict[str, str \| None] \| None` | No | Integration data associated with the charge, as key and text pairs. Keys are case-sensitive. Omission, null, or {} creates the charge without this data; pairs with a null value are not included. Empty text is a valid value. |
@@ -317,8 +317,8 @@ Create or retrieve a payment link. The `params` argument is required.
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `charge_id` | `str` | Yes | Identifier of the existing charge. The link uses that charge's customer, amount, and due date. |
-| `success_redirect_url` | `str \| None` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. |
-| `cancel_redirect_url` | `str \| None` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. |
+| `success_redirect_url` | `None \| str` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. |
+| `cancel_redirect_url` | `None \| str` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. |
 | `payment_method_types` | `Sequence[Literal[1, 2]] \| None` | No | Allowed methods for the link. Omission preserves the configuration; null removes the custom configuration. A list restricts checkout methods and cannot expand the methods allowed by the charge. |
 
 ### ListPaymentLinksParams
@@ -339,8 +339,8 @@ Update a payment link. The `params` argument is required.
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `is_active` | `bool` | No | Send false to pause checkout and true to reactivate the same URL. Omission preserves the current state. Pausing does not cancel an issued Pix or boleto or extend the due date. |
-| `success_redirect_url` | `str \| None` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. To remove it, set clear_success_redirect_url to true without supplying a nonempty URL. |
-| `cancel_redirect_url` | `str \| None` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. To remove it, set clear_cancel_redirect_url to true without supplying a nonempty URL. |
+| `success_redirect_url` | `None \| str` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. To remove it, set clear_success_redirect_url to true without supplying a nonempty URL. |
+| `cancel_redirect_url` | `None \| str` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. To remove it, set clear_cancel_redirect_url to true without supplying a nonempty URL. |
 | `clear_success_redirect_url` | `bool` | No | Send true to remove the return destination after payment. False or omission does not request removal. Do not send true with a nonempty success_redirect_url. |
 | `clear_cancel_redirect_url` | `bool` | No | Send true to remove the return destination for your website. False or omission does not request removal. Do not send true with a nonempty cancel_redirect_url. |
 | `payment_method_types` | `Sequence[Literal[1, 2]] \| None` | No | Allowed methods for the link. Omission preserves the configuration; null removes the custom configuration. A list restricts checkout methods and cannot expand the methods allowed by the charge. |
@@ -425,7 +425,7 @@ List webhook deliveries. The `params` argument is optional.
 | `after` | `str` | No | To move forward, copy page.next_after from the previous response. Use only after or before. |
 | `before` | `str` | No | To move backward, copy page.previous_before from the previous response. Use only after or before. |
 | `webhook_id` | `str` | No | Filters deliveries for a destination, including deleted webhooks whose delivery history is still available. |
-| `event_type` | `str` | No | Filters by the code of the event received by the webhook. |
+| `event_type` | `Literal['charge.created', 'charge.updated', 'charge.paid', 'charge.expired', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'webhook.test', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed', 'charge.payment_instructions_available', 'charge.payment_instructions_failed']` | No | Filters by the code of the event received by the webhook. |
 | `event_id` | `str` | No | Filters deliveries by event ID, including original deliveries and resends for that event. Keep this value when following a cursor. |
 | `status` | `Literal['pending', 'processing', 'delivered', 'failed', 'canceled']` | No | Filters by the current delivery status. |
 | `created_gte` | `int` | No | Includes deliveries created at or after this instant in Unix seconds UTC. The filter uses the delivery creation time. |
@@ -458,7 +458,7 @@ List webhook events. The `params` argument is optional.
 | `page_size` | `int` | No | Number of events per page. The response indicates whether another page exists and provides its cursor. |
 | `after` | `str` | No | Cursor from `page.next_after` for the next page of the same query. Keep the filters from the first page. |
 | `before` | `str` | No | Cursor from `page.previous_before` for the previous page of the same query. Keep the filters from the first page. |
-| `event_type` | `str` | No | Filters by event name, such as `charge.paid`. |
+| `event_type` | `Literal['charge.created', 'charge.updated', 'charge.paid', 'charge.expired', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'webhook.test', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed', 'charge.payment_instructions_available', 'charge.payment_instructions_failed']` | No | Filters by event name, such as `charge.paid`. |
 | `resource_id` | `str` | No | Filters by the public identifier in `data.id` in the event body. |
 | `created_gte` | `int` | No | Includes events created at or after this instant in Unix seconds UTC. |
 | `created_lte` | `int` | No | Includes events created at or before this instant in Unix seconds UTC. This value must be greater than or equal to `created_gte` when provided. |
@@ -500,7 +500,7 @@ Update a webhook. The `params` argument is required.
 | --- | --- | --- | --- |
 | `name` | `str` | No | New webhook name. |
 | `url` | `str` | No | New HTTPS URL receiving events, on the default port 443. |
-| `events` | `Sequence[str]` | No | Complete list of events the destination should receive. Replaces the previous selection. |
+| `events` | `Sequence[Literal['charge.created', 'charge.paid', 'charge.canceled', 'charge.failed', 'refund.requested', 'refund.completed', 'refund.failed', 'charge.updated', 'charge.expired', 'withdrawal.requested', 'withdrawal.completed', 'withdrawal.failed', 'dispute.opened', 'dispute.updated', 'dispute.closed', 'dispute.funds_debited', 'balance.hold.created', 'balance.hold.released', 'statement.created', 'ted.received', 'pix_refund.received', 'charge.payment_instructions_available', 'charge.payment_instructions_failed', 'boleto.compensated', 'payment_link.created', 'payment_link.updated', 'refund.accepted', 'account.restored', 'customer.created', 'customer.updated', 'customer.deleted', 'withdrawal.accepted', 'charge.fully_refunded', 'charge.partially_refunded', 'withdrawal.destination_changed', 'boleto.overpayment_received', 'refund.reconciliation_required', 'boleto.partial_settlement_detected', 'withdrawal.automatic_settings_changed']]` | No | Complete list of events the destination should receive. Replaces the previous selection. |
 | `is_active` | `bool` | No | Use true to allow deliveries or false to disable the destination. |
 
 ### RotateWebhookSecretParams
@@ -575,24 +575,12 @@ Constants in `raims.enum_values` come from the public contract's enums. Numeric 
 | `BALANCE_HOLD_RELEASED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
 | `BALANCE_HOLD_RELEASED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
 | `BALANCE_HOLD_RELEASED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `production` |
-| `BOLETO_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `sandbox` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `production` |
 | `BOLETO_COMPENSATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `sandbox` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `production` |
-| `BOLETO_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `sandbox` |
 | `BOLETO_OVERPAYMENT_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
 | `BOLETO_OVERPAYMENT_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
 | `BOLETO_OVERPAYMENT_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
@@ -843,18 +831,6 @@ Constants in `raims.enum_values` come from the public contract's enums. Numeric 
 | `PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
 | `PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `production` |
 | `PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `sandbox` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `production` |
-| `PIX_AVAILABLE_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `sandbox` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION` | `production` |
-| `PIX_ISSUANCE_FAILED_WEBHOOK_EVENT_ENVIRONMENT_SANDBOX` | `sandbox` |
 | `PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
 | `PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
 | `PIX_REFUND_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
@@ -940,6 +916,45 @@ Constants in `raims.enum_values` come from the public contract's enums. Numeric 
 | `TED_RECEIVED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
 | `UPDATE_PAYMENT_LINK_REQUEST_PAYMENT_METHOD_TYPES_ITEM_BOLETO` | `2` |
 | `UPDATE_PAYMENT_LINK_REQUEST_PAYMENT_METHOD_TYPES_ITEM_PIX` | `1` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_ACCOUNT_RESTORED` | `account.restored` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BALANCE_HOLD_CREATED` | `balance.hold.created` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BALANCE_HOLD_RELEASED` | `balance.hold.released` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_COMPENSATED` | `boleto.compensated` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_OVERPAYMENT_RECEIVED` | `boleto.overpayment_received` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_PARTIAL_SETTLEMENT_DETECTED` | `boleto.partial_settlement_detected` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_CANCELED` | `charge.canceled` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_CREATED` | `charge.created` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_EXPIRED` | `charge.expired` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_FAILED` | `charge.failed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_FULLY_REFUNDED` | `charge.fully_refunded` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAID` | `charge.paid` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PARTIALLY_REFUNDED` | `charge.partially_refunded` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAYMENT_INSTRUCTIONS_AVAILABLE` | `charge.payment_instructions_available` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_PAYMENT_INSTRUCTIONS_FAILED` | `charge.payment_instructions_failed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CHARGE_UPDATED` | `charge.updated` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_CREATED` | `customer.created` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_DELETED` | `customer.deleted` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_CUSTOMER_UPDATED` | `customer.updated` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_CLOSED` | `dispute.closed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_FUNDS_DEBITED` | `dispute.funds_debited` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_OPENED` | `dispute.opened` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_DISPUTE_UPDATED` | `dispute.updated` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_CREATED` | `payment_link.created` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_UPDATED` | `payment_link.updated` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_REFUND_RECEIVED` | `pix_refund.received` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_ACCEPTED` | `refund.accepted` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_COMPLETED` | `refund.completed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_FAILED` | `refund.failed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_RECONCILIATION_REQUIRED` | `refund.reconciliation_required` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_REFUND_REQUESTED` | `refund.requested` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_STATEMENT_CREATED` | `statement.created` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_TED_RECEIVED` | `ted.received` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_ACCEPTED` | `withdrawal.accepted` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED` | `withdrawal.automatic_settings_changed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_COMPLETED` | `withdrawal.completed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_DESTINATION_CHANGED` | `withdrawal.destination_changed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_FAILED` | `withdrawal.failed` |
+| `UPDATE_WEBHOOK_REQUEST_EVENTS_ITEM_WITHDRAWAL_REQUESTED` | `withdrawal.requested` |
 | `WEBHOOK_CREATED_DISABLED_REASON_CONTINUOUS_FAILURE` | `continuous_failure` |
 | `WEBHOOK_CREATED_DISABLED_REASON_MANUAL` | `manual` |
 | `WEBHOOK_DELIVERY_STATUS_CANCELED` | `canceled` |
@@ -1011,33 +1026,24 @@ Constants in `raims.enum_values` come from the public contract's enums. Numeric 
 | `WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
 | `WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
 | `WITHDRAWAL_DESTINATION_KEY_TYPE_CNPJ` | `CNPJ` |
-| `WITHDRAWAL_DESTINATION_KEY_TYPE_EMAIL` | `EMAIL` |
-| `WITHDRAWAL_DESTINATION_KEY_TYPE_EVP` | `EVP` |
-| `WITHDRAWAL_DESTINATION_KEY_TYPE_PHONE` | `PHONE` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
 | `WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX` | `pix` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_ABOVE_MAXIMUM_WITHDRAWAL` | `ABOVE_MAXIMUM_WITHDRAWAL` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_BANK_ACCOUNT_UNAVAILABLE` | `BANK_ACCOUNT_UNAVAILABLE` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BANK_PROCESSING_FAILURE` | `BANK_PROCESSING_FAILURE` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BANK_TIMEOUT` | `BANK_TIMEOUT` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_BANK_UNSUPPORTED` | `BANK_UNSUPPORTED` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BELOW_MINIMUM_WITHDRAWAL` | `BELOW_MINIMUM_WITHDRAWAL` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_BLOCKED_BALANCE` | `BLOCKED_BALANCE` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_DUPLICATED_REQUEST` | `DUPLICATED_REQUEST` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_INSUFFICIENT_BALANCE` | `INSUFFICIENT_BALANCE` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_INTERNAL_ERROR` | `INTERNAL_ERROR` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_INVALID_ACCOUNT_TYPE` | `INVALID_ACCOUNT_TYPE` |
-| `WITHDRAWAL_FAILURE_REASON_CODE_INVALID_BANK_ACCOUNT` | `INVALID_BANK_ACCOUNT` |
+| `WITHDRAWAL_FAILURE_REASON_CODE_INVALID_PIX_DESTINATION` | `INVALID_PIX_DESTINATION` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_RISK_POLICY_REJECTED` | `RISK_POLICY_REJECTED` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_WITHDRAWAL_FAILURE_REASON_UNAVAILABLE` | `WITHDRAWAL_FAILURE_REASON_UNAVAILABLE` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_WITHDRAWAL_LIMIT_REACHED` | `WITHDRAWAL_LIMIT_REACHED` |
 | `WITHDRAWAL_FAILURE_REASON_CODE_WITHDRAWAL_TEMPORARILY_UNAVAILABLE` | `WITHDRAWAL_TEMPORARILY_UNAVAILABLE` |
 | `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_CNPJ` | `CNPJ` |
-| `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EMAIL` | `EMAIL` |
-| `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_EVP` | `EVP` |
-| `WITHDRAWAL_PIX_DESTINATION_KEY_TYPE_PHONE` | `PHONE` |
 | `WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO` | `boleto` |
 | `WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_CREDIT_CARD` | `credit_card` |
 | `WITHDRAWAL_REQUESTED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_DEBIT` | `debit` |
