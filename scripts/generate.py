@@ -550,8 +550,15 @@ def expected_outputs():
     if len(mapped) != len(set(mapped)) or set(mapped) != set(operations):
         raise ValueError("The service map must cover each published operation exactly once.")
     constants = enum_constants(schemas)
+    # Keep published names available when interpreting historical records.
+    compatibility_constants = {
+        prefix + value.upper().replace(".", "_"): value
+        for prefix in ("CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_", "WEBHOOK_EVENT_TYPE_CODE_")
+        for value in ("boleto.available", "boleto.issuance_failed", "pix.available", "pix.issuance_failed")
+    }
+    exported_constants = {**compatibility_constants, **constants}
     metadata = {"source": source, "services": services, "operations": operations, "schemas": schemas}
-    enum_lines = [HEADER, "from __future__ import annotations\n", "from typing import Final\n"] + [name + ": Final = " + repr(value) for name, value in sorted(constants.items())]
+    enum_lines = [HEADER, "from __future__ import annotations\n", "from typing import Final\n"] + [name + ": Final = " + repr(value) for name, value in sorted(exported_constants.items())]
     return {
         "src/raims/_generated/contract.json": json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
         "src/raims/types.py": generate_types(operations, schemas, inputs),

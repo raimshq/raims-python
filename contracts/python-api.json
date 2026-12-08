@@ -2814,9 +2814,19 @@
       "value": "'balance.hold.released'",
       "annotation": "Final"
     },
+    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_AVAILABLE": {
+      "kind": "constant_or_alias",
+      "value": "'boleto.available'",
+      "annotation": "Final"
+    },
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_COMPENSATED": {
       "kind": "constant_or_alias",
       "value": "'boleto.compensated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_ISSUANCE_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'boleto.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_BOLETO_OVERPAYMENT_RECEIVED": {
@@ -2922,6 +2932,16 @@
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PAYMENT_LINK_UPDATED": {
       "kind": "constant_or_alias",
       "value": "'payment_link.updated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_AVAILABLE": {
+      "kind": "constant_or_alias",
+      "value": "'pix.available'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_ISSUANCE_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'pix.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_PIX_REFUND_RECEIVED": {
@@ -4104,9 +4124,19 @@
       "value": "'balance.hold.released'",
       "annotation": "Final"
     },
+    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_AVAILABLE": {
+      "kind": "constant_or_alias",
+      "value": "'boleto.available'",
+      "annotation": "Final"
+    },
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_COMPENSATED": {
       "kind": "constant_or_alias",
       "value": "'boleto.compensated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_ISSUANCE_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'boleto.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_BOLETO_OVERPAYMENT_RECEIVED": {
@@ -4212,6 +4242,16 @@
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PAYMENT_LINK_UPDATED": {
       "kind": "constant_or_alias",
       "value": "'payment_link.updated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PIX_AVAILABLE": {
+      "kind": "constant_or_alias",
+      "value": "'pix.available'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PIX_ISSUANCE_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'pix.issuance_failed'",
       "annotation": "Final"
     },
     "raims.enum_values.WEBHOOK_EVENT_TYPE_CODE_PIX_REFUND_RECEIVED": {
