@@ -2084,6 +2084,16 @@
       "value": "'pix'",
       "annotation": "Final"
     },
+    "raims.enum_values.ACCOUNT_RESTORED_WEBHOOK_EVENT_DATA_STATUS_ACTIVE": {
+      "kind": "constant_or_alias",
+      "value": "'active'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.ACCOUNT_RESTORED_WEBHOOK_EVENT_DATA_STATUS_LIMITED": {
+      "kind": "constant_or_alias",
+      "value": "'limited'",
+      "annotation": "Final"
+    },
     "raims.enum_values.BALANCE_FORECAST_PERIOD_LAST_15_DAYS": {
       "kind": "constant_or_alias",
       "value": "'last_15_days'",
@@ -2214,6 +2224,16 @@
       "value": "'pix'",
       "annotation": "Final"
     },
+    "raims.enum_values.CHARGE_CANCELED_WEBHOOK_EVENT_DATA_CANCELLATION_REASON_BOLETO_WRITTEN_OFF": {
+      "kind": "constant_or_alias",
+      "value": "'BOLETO_WRITTEN_OFF'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_CANCELED_WEBHOOK_EVENT_DATA_CANCELLATION_REASON_MERCHANT_REQUESTED": {
+      "kind": "constant_or_alias",
+      "value": "'MERCHANT_REQUESTED'",
+      "annotation": "Final"
+    },
     "raims.enum_values.CHARGE_CANCELED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -2272,6 +2292,16 @@
     "raims.enum_values.CHARGE_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
       "kind": "constant_or_alias",
       "value": "'pix'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_BOLETO": {
+      "kind": "constant_or_alias",
+      "value": "2",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_PIX": {
+      "kind": "constant_or_alias",
+      "value": "1",
       "annotation": "Final"
     },
     "raims.enum_values.CHARGE_CREATED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
@@ -2364,6 +2394,16 @@
       "value": "'pix'",
       "annotation": "Final"
     },
+    "raims.enum_values.CHARGE_FULLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_MED": {
+      "kind": "constant_or_alias",
+      "value": "'med'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_FULLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_PIX_REFUND": {
+      "kind": "constant_or_alias",
+      "value": "'pix_refund'",
+      "annotation": "Final"
+    },
     "raims.enum_values.CHARGE_FULLY_REFUNDED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
       "kind": "constant_or_alias",
       "value": "'production'",
@@ -2432,6 +2472,16 @@
     "raims.enum_values.CHARGE_PARTIALLY_REFUNDED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
       "kind": "constant_or_alias",
       "value": "'pix'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_PARTIALLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_MED": {
+      "kind": "constant_or_alias",
+      "value": "'med'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_PARTIALLY_REFUNDED_WEBHOOK_EVENT_DATA_REFUND_ORIGIN_PIX_REFUND": {
+      "kind": "constant_or_alias",
+      "value": "'pix_refund'",
       "annotation": "Final"
     },
     "raims.enum_values.CHARGE_PARTIALLY_REFUNDED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
@@ -2667,6 +2717,26 @@
     "raims.enum_values.CHARGE_STATISTICS_PERIOD_TODAY": {
       "kind": "constant_or_alias",
       "value": "'today'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_DESCRIPTION": {
+      "kind": "constant_or_alias",
+      "value": "'description'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_EXTERNAL_REFERENCE": {
+      "kind": "constant_or_alias",
+      "value": "'external_reference'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_METADATA": {
+      "kind": "constant_or_alias",
+      "value": "'metadata'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CHARGE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_TITLE": {
+      "kind": "constant_or_alias",
+      "value": "'title'",
       "annotation": "Final"
     },
     "raims.enum_values.CHARGE_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
@@ -3094,6 +3164,36 @@
       "value": "'cpf'",
       "annotation": "Final"
     },
+    "raims.enum_values.CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ADDRESS": {
+      "kind": "constant_or_alias",
+      "value": "'address'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_EMAIL": {
+      "kind": "constant_or_alias",
+      "value": "'email'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_EXTERNAL_REFERENCE": {
+      "kind": "constant_or_alias",
+      "value": "'external_reference'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_FULL_NAME": {
+      "kind": "constant_or_alias",
+      "value": "'full_name'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_METADATA": {
+      "kind": "constant_or_alias",
+      "value": "'metadata'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_PHONE": {
+      "kind": "constant_or_alias",
+      "value": "'phone'",
+      "annotation": "Final"
+    },
     "raims.enum_values.CUSTOMER_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -3124,6 +3224,31 @@
       "value": "'sandbox'",
       "annotation": "Final"
     },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_AGREED": {
+      "kind": "constant_or_alias",
+      "value": "'agreed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_DISAGREED": {
+      "kind": "constant_or_alias",
+      "value": "'disagreed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_OUTCOME_PARTIALLY_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'partially_accepted'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_OUTCOME_REJECTED": {
+      "kind": "constant_or_alias",
+      "value": "'rejected'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_OUTCOME_TOTALLY_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'totally_accepted'",
+      "annotation": "Final"
+    },
     "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -3142,6 +3267,41 @@
     "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
       "kind": "constant_or_alias",
       "value": "'pix'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_CANCELLED": {
+      "kind": "constant_or_alias",
+      "value": "'cancelled'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_CLOSED": {
+      "kind": "constant_or_alias",
+      "value": "'closed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_IN_ANALYSIS": {
+      "kind": "constant_or_alias",
+      "value": "'in_analysis'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_OPEN": {
+      "kind": "constant_or_alias",
+      "value": "'open'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_REFUND_IN_ANALYSIS": {
+      "kind": "constant_or_alias",
+      "value": "'refund_in_analysis'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_CLOSED_WEBHOOK_EVENT_DATA_STATUS_REJECTED": {
+      "kind": "constant_or_alias",
+      "value": "'rejected'",
       "annotation": "Final"
     },
     "raims.enum_values.DISPUTE_FUNDS_DEBITED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
@@ -3229,6 +3389,21 @@
       "value": "'rejected'",
       "annotation": "Final"
     },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_OUTCOME_PARTIALLY_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'partially_accepted'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_OUTCOME_REJECTED": {
+      "kind": "constant_or_alias",
+      "value": "'rejected'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_OUTCOME_TOTALLY_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'totally_accepted'",
+      "annotation": "Final"
+    },
     "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -3247,6 +3422,41 @@
     "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
       "kind": "constant_or_alias",
       "value": "'pix'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_CANCELLED": {
+      "kind": "constant_or_alias",
+      "value": "'cancelled'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_CLOSED": {
+      "kind": "constant_or_alias",
+      "value": "'closed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_IN_ANALYSIS": {
+      "kind": "constant_or_alias",
+      "value": "'in_analysis'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_OPEN": {
+      "kind": "constant_or_alias",
+      "value": "'open'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_REFUND_IN_ANALYSIS": {
+      "kind": "constant_or_alias",
+      "value": "'refund_in_analysis'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_OPENED_WEBHOOK_EVENT_DATA_STATUS_REJECTED": {
+      "kind": "constant_or_alias",
+      "value": "'rejected'",
       "annotation": "Final"
     },
     "raims.enum_values.DISPUTE_REFUND_RESULT_PARTIALLY_ACCEPTED": {
@@ -3299,6 +3509,81 @@
       "value": "'rejected'",
       "annotation": "Final"
     },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ACTION_DUE_AT": {
+      "kind": "constant_or_alias",
+      "value": "'action_due_at'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ANALYSIS_DEADLINE_AT": {
+      "kind": "constant_or_alias",
+      "value": "'analysis_deadline_at'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_CHARGE_ID": {
+      "kind": "constant_or_alias",
+      "value": "'charge_id'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_INFRACTION_RESULT": {
+      "kind": "constant_or_alias",
+      "value": "'infraction_result'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ORIGINAL_END_TO_END_ID": {
+      "kind": "constant_or_alias",
+      "value": "'original_end_to_end_id'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_OUTCOME": {
+      "kind": "constant_or_alias",
+      "value": "'outcome'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_REASON_CODE": {
+      "kind": "constant_or_alias",
+      "value": "'reason_code'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_REFUND_REJECTION_REASON_CODE": {
+      "kind": "constant_or_alias",
+      "value": "'refund_rejection_reason_code'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_REFUND_REQUEST_DEADLINE_AT": {
+      "kind": "constant_or_alias",
+      "value": "'refund_request_deadline_at'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_STATUS": {
+      "kind": "constant_or_alias",
+      "value": "'status'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_AGREED": {
+      "kind": "constant_or_alias",
+      "value": "'agreed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_INFRACTION_RESULT_DISAGREED": {
+      "kind": "constant_or_alias",
+      "value": "'disagreed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_OUTCOME_PARTIALLY_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'partially_accepted'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_OUTCOME_REJECTED": {
+      "kind": "constant_or_alias",
+      "value": "'rejected'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_OUTCOME_TOTALLY_ACCEPTED": {
+      "kind": "constant_or_alias",
+      "value": "'totally_accepted'",
+      "annotation": "Final"
+    },
     "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -3319,6 +3604,41 @@
       "value": "'pix'",
       "annotation": "Final"
     },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_CANCELLED": {
+      "kind": "constant_or_alias",
+      "value": "'cancelled'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_CLOSED": {
+      "kind": "constant_or_alias",
+      "value": "'closed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_FAILED": {
+      "kind": "constant_or_alias",
+      "value": "'failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_IN_ANALYSIS": {
+      "kind": "constant_or_alias",
+      "value": "'in_analysis'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_OPEN": {
+      "kind": "constant_or_alias",
+      "value": "'open'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_REFUND_IN_ANALYSIS": {
+      "kind": "constant_or_alias",
+      "value": "'refund_in_analysis'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.DISPUTE_UPDATED_WEBHOOK_EVENT_DATA_STATUS_REJECTED": {
+      "kind": "constant_or_alias",
+      "value": "'rejected'",
+      "annotation": "Final"
+    },
     "raims.enum_values.PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -3337,6 +3657,16 @@
     "raims.enum_values.PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
       "kind": "constant_or_alias",
       "value": "'pix'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_BOLETO": {
+      "kind": "constant_or_alias",
+      "value": "2",
+      "annotation": "Final"
+    },
+    "raims.enum_values.PAYMENT_LINK_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_PIX": {
+      "kind": "constant_or_alias",
+      "value": "1",
       "annotation": "Final"
     },
     "raims.enum_values.PAYMENT_LINK_CREATED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
@@ -3414,6 +3744,21 @@
       "value": "'PIX_CANCELLED'",
       "annotation": "Final"
     },
+    "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_IS_ACTIVE": {
+      "kind": "constant_or_alias",
+      "value": "'is_active'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_PAYMENT_METHOD_TYPES": {
+      "kind": "constant_or_alias",
+      "value": "'payment_method_types'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_SETTINGS": {
+      "kind": "constant_or_alias",
+      "value": "'settings'",
+      "annotation": "Final"
+    },
     "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -3432,6 +3777,16 @@
     "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_PIX": {
       "kind": "constant_or_alias",
       "value": "'pix'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_BOLETO": {
+      "kind": "constant_or_alias",
+      "value": "2",
+      "annotation": "Final"
+    },
+    "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_TYPES_ITEM_PIX": {
+      "kind": "constant_or_alias",
+      "value": "1",
       "annotation": "Final"
     },
     "raims.enum_values.PAYMENT_LINK_UPDATED_WEBHOOK_EVENT_ENVIRONMENT_PRODUCTION": {
@@ -3727,6 +4082,16 @@
     "raims.enum_values.RESOLVE_CHARGE_SCENARIO_REQUEST_OUTCOME_FAILED": {
       "kind": "constant_or_alias",
       "value": "'failed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.STATEMENT_CREATED_WEBHOOK_EVENT_DATA_CREDIT_ORIGIN_PIX_REFUND": {
+      "kind": "constant_or_alias",
+      "value": "'pix_refund'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.STATEMENT_CREATED_WEBHOOK_EVENT_DATA_CREDIT_ORIGIN_TED": {
+      "kind": "constant_or_alias",
+      "value": "'ted'",
       "annotation": "Final"
     },
     "raims.enum_values.STATEMENT_CREATED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
@@ -4374,6 +4739,36 @@
       "value": "'pix'",
       "annotation": "Final"
     },
+    "raims.enum_values.WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_ENABLED": {
+      "kind": "constant_or_alias",
+      "value": "'enabled'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_MINIMUM_AMOUNT_CENTS": {
+      "kind": "constant_or_alias",
+      "value": "'minimum_amount_cents'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGED_FIELDS_ITEM_TIME": {
+      "kind": "constant_or_alias",
+      "value": "'time'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_DESTINATION_CHANGED": {
+      "kind": "constant_or_alias",
+      "value": "'destination_changed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_DESTINATION_INVALIDATED": {
+      "kind": "constant_or_alias",
+      "value": "'destination_invalidated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_DESTINATION_REMOVED": {
+      "kind": "constant_or_alias",
+      "value": "'destination_removed'",
+      "annotation": "Final"
+    },
     "raims.enum_values.WITHDRAWAL_AUTOMATIC_SETTINGS_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -4414,6 +4809,21 @@
       "value": "'pix'",
       "annotation": "Final"
     },
+    "raims.enum_values.WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_INVALIDATED": {
+      "kind": "constant_or_alias",
+      "value": "'invalidated'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_REMOVED": {
+      "kind": "constant_or_alias",
+      "value": "'removed'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_CHANGE_REASON_SELECTED": {
+      "kind": "constant_or_alias",
+      "value": "'selected'",
+      "annotation": "Final"
+    },
     "raims.enum_values.WITHDRAWAL_DESTINATION_CHANGED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
       "kind": "constant_or_alias",
       "value": "'boleto'",
@@ -4437,6 +4847,71 @@
     "raims.enum_values.WITHDRAWAL_DESTINATION_KEY_TYPE_CNPJ": {
       "kind": "constant_or_alias",
       "value": "'CNPJ'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_ABOVE_MAXIMUM_WITHDRAWAL": {
+      "kind": "constant_or_alias",
+      "value": "'ABOVE_MAXIMUM_WITHDRAWAL'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BANK_PROCESSING_FAILURE": {
+      "kind": "constant_or_alias",
+      "value": "'BANK_PROCESSING_FAILURE'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BANK_TIMEOUT": {
+      "kind": "constant_or_alias",
+      "value": "'BANK_TIMEOUT'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BELOW_MINIMUM_WITHDRAWAL": {
+      "kind": "constant_or_alias",
+      "value": "'BELOW_MINIMUM_WITHDRAWAL'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_BLOCKED_BALANCE": {
+      "kind": "constant_or_alias",
+      "value": "'BLOCKED_BALANCE'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_DUPLICATED_REQUEST": {
+      "kind": "constant_or_alias",
+      "value": "'DUPLICATED_REQUEST'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_INSUFFICIENT_BALANCE": {
+      "kind": "constant_or_alias",
+      "value": "'INSUFFICIENT_BALANCE'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_INTERNAL_ERROR": {
+      "kind": "constant_or_alias",
+      "value": "'INTERNAL_ERROR'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_INVALID_PIX_DESTINATION": {
+      "kind": "constant_or_alias",
+      "value": "'INVALID_PIX_DESTINATION'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_RISK_POLICY_REJECTED": {
+      "kind": "constant_or_alias",
+      "value": "'RISK_POLICY_REJECTED'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_WITHDRAWAL_FAILURE_REASON_UNAVAILABLE": {
+      "kind": "constant_or_alias",
+      "value": "'WITHDRAWAL_FAILURE_REASON_UNAVAILABLE'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_WITHDRAWAL_LIMIT_REACHED": {
+      "kind": "constant_or_alias",
+      "value": "'WITHDRAWAL_LIMIT_REACHED'",
+      "annotation": "Final"
+    },
+    "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_FAILURE_REASON_CODE_WITHDRAWAL_TEMPORARILY_UNAVAILABLE": {
+      "kind": "constant_or_alias",
+      "value": "'WITHDRAWAL_TEMPORARILY_UNAVAILABLE'",
       "annotation": "Final"
     },
     "raims.enum_values.WITHDRAWAL_FAILED_WEBHOOK_EVENT_DATA_PAYMENT_METHOD_BOLETO": {
