@@ -986,6 +986,28 @@ class FinancialDocument(ApiResource):
     def expires_at(self) -> int:
         return cast(int, self._get_field('expires_at'))
 
+class ForbiddenError(ApiResource):
+    @property
+    def missing_permissions(self) -> Sequence[str]:
+        return cast(Sequence[str], self._get_field('missing_permissions'))
+
+    @property
+    def code(self) -> str:
+        return cast(str, self._get_field('code'))
+
+    @property
+    def message(self) -> str:
+        return cast(str, self._get_field('message'))
+
+    @property
+    def details(self) -> Sequence[FieldError]:
+        return cast(Sequence[FieldError], self._get_field('details'))
+
+class ForbiddenErrorResponse(ApiResource):
+    @property
+    def error(self) -> ForbiddenError:
+        return cast(ForbiddenError, self._get_field('error'))
+
 class PaymentLink(ApiResource):
     @property
     def id(self) -> str:
