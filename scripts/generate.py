@@ -66,10 +66,33 @@ def resolve(spec, value):
     return value
 
 
+def has_presence_guards(schema):
+    """Recognize conjunctions of mutually exclusive pairs of declared object fields."""
+    clauses = schema["allOf"]
+    properties = schema.get("properties")
+    if schema.get("type") != "object" or not isinstance(properties, dict):
+        return False
+    if not isinstance(clauses, list) or not clauses:
+        return False
+    for clause in clauses:
+        if not isinstance(clause, dict) or set(clause) != {"not"}:
+            return False
+        exclusion = clause["not"]
+        if not isinstance(exclusion, dict) or set(exclusion) != {"required"}:
+            return False
+        fields = exclusion["required"]
+        if not isinstance(fields, list) or len(fields) != 2:
+            return False
+        left, right = fields
+        if left == right or any(not isinstance(field, str) or field not in properties for field in fields):
+            return False
+    return True
+
+
 def compact(schema, predicate=False):
     if not isinstance(schema, dict):
         raise TypeError("Every schema must be an object.")
-    if "allOf" in schema:
+    if "allOf" in schema and not has_presence_guards(schema):
         raise ValueError("allOf schemas are not supported by response hydration.")
     if "oneOf" in schema:
         variants = schema["oneOf"]
@@ -122,7 +145,7 @@ def flatten_object(schema, schemas):
     """Resolve object composition for annotations without weakening validation metadata."""
     if "$ref" in schema:
         return flatten_object(schemas[schema["$ref"].rsplit("/", 1)[-1]], schemas)
-    if "allOf" in schema:
+    if "allOf" in schema and not has_presence_guards(schema):
         merged = {"type": "object", "properties": {}, "required": []}
         for part in schema["allOf"]:
             item = flatten_object(part, schemas)
@@ -142,6 +165,18 @@ def object_type(schema):
     return types == "object" or isinstance(types, list) and "object" in types
 
 
+def is_refined_text_map(schema):
+    """Keep optional text-map keys in the existing map type and in the validation schema."""
+    additional = schema.get("additionalProperties")
+    fields = schema.get("properties")
+    if not isinstance(additional, dict) or additional.get("type") != ["string", "null"]:
+        return False
+    return bool(fields) and not schema.get("required") and all(
+        isinstance(field, dict) and field.get("type") == additional["type"]
+        for field in fields.values()
+    )
+
+
 def normalize_schema(schema, suggested, schemas, hoist=False):
     result = copy.deepcopy(schema)
     for key, value in schema.items():
@@ -151,7 +186,7 @@ def normalize_schema(schema, suggested, schemas, hoist=False):
             result[key] = normalize_schema(value, suggested + "Item", schemas, True)
         elif key in {"anyOf", "oneOf", "allOf"}:
             result[key] = [normalize_schema(part, suggested + "Variant" + str(i + 1), schemas, True) for i, part in enumerate(value)]
-    if hoist and object_type(result) and result.get("properties"):
+    if hoist and object_type(result) and result.get("properties") and not is_refined_text_map(result):
         nullable = result.get("nullable") or isinstance(result.get("type"), list) and "null" in result["type"]
         model = dict(result, type="object")
         model.pop("nullable", None)
@@ -263,7 +298,7 @@ def type_for(schema, schemas, input_type=False, qualify=False):
         name = schema["$ref"].rsplit("/", 1)[-1]
         prefix = "types." if input_type else "models."
         return prefix + name if qualify else name
-    if "allOf" in schema:
+    if "allOf" in schema and not has_presence_guards(schema):
         return type_for(flatten_object(schema, schemas), schemas, input_type, qualify)
     if schema.get("anyOf") or schema.get("oneOf"):
         parts = schema.get("anyOf") or schema["oneOf"]
@@ -278,7 +313,7 @@ def type_for(schema, schemas, input_type=False, qualify=False):
     if kind == "array":
         return "Sequence[" + type_for(schema.get("items", {}), schemas, input_type, qualify) + "]"
     if object_type(schema) or "properties" in schema:
-        if schema.get("properties"):
+        if schema.get("properties") and not is_refined_text_map(schema):
             raise ValueError("Inline objects must be normalized to named schemas.")
         additional = schema.get("additionalProperties")
         value = type_for(additional, schemas, input_type, qualify) if isinstance(additional, dict) else "Any"

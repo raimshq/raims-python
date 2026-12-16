@@ -11212,6 +11212,223 @@
       "deleter": null,
       "readonly": true
     },
+    "raims.models.ForbiddenError": {
+      "kind": "class",
+      "bases": [
+        "raims._resource.ApiResource"
+      ],
+      "keywords": {},
+      "decorators": []
+    },
+    "raims.models.ForbiddenError.__getitem__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "name",
+          "kind": "positional_or_keyword",
+          "annotation": "str",
+          "default": null
+        }
+      ],
+      "return": "Any",
+      "decorators": []
+    },
+    "raims.models.ForbiddenError.__init__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "data",
+          "kind": "positional_or_keyword",
+          "annotation": "Mapping[str, Any]",
+          "default": null
+        },
+        {
+          "name": "last_response",
+          "kind": "keyword_only",
+          "annotation": "LastResponse | None",
+          "default": "None"
+        }
+      ],
+      "return": "None",
+      "decorators": []
+    },
+    "raims.models.ForbiddenError.__iter__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "Iterator[str]",
+      "decorators": []
+    },
+    "raims.models.ForbiddenError.__len__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "int",
+      "decorators": []
+    },
+    "raims.models.ForbiddenError.code": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "str",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.ForbiddenError.details": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "Sequence[FieldError]",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.ForbiddenError.last_response": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "LastResponse | None",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.ForbiddenError.message": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "str",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.ForbiddenError.missing_permissions": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "Sequence[str]",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.ForbiddenError.to_dict": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "dict[str, Any]",
+      "decorators": []
+    },
+    "raims.models.ForbiddenErrorResponse": {
+      "kind": "class",
+      "bases": [
+        "raims._resource.ApiResource"
+      ],
+      "keywords": {},
+      "decorators": []
+    },
+    "raims.models.ForbiddenErrorResponse.__getitem__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "name",
+          "kind": "positional_or_keyword",
+          "annotation": "str",
+          "default": null
+        }
+      ],
+      "return": "Any",
+      "decorators": []
+    },
+    "raims.models.ForbiddenErrorResponse.__init__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "data",
+          "kind": "positional_or_keyword",
+          "annotation": "Mapping[str, Any]",
+          "default": null
+        },
+        {
+          "name": "last_response",
+          "kind": "keyword_only",
+          "annotation": "LastResponse | None",
+          "default": "None"
+        }
+      ],
+      "return": "None",
+      "decorators": []
+    },
+    "raims.models.ForbiddenErrorResponse.__iter__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "Iterator[str]",
+      "decorators": []
+    },
+    "raims.models.ForbiddenErrorResponse.__len__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "int",
+      "decorators": []
+    },
+    "raims.models.ForbiddenErrorResponse.error": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "ForbiddenError",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.ForbiddenErrorResponse.last_response": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "LastResponse | None",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.ForbiddenErrorResponse.to_dict": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "dict[str, Any]",
+      "decorators": []
+    },
     "raims.models.PageInfo": {
       "kind": "constant_or_alias",
       "value": "ChargeListPage | CustomerListPage | DisputeListPage | PaymentLinkListPage | RefundListPage | StatementListPage | WebhookDeliveryPage | WebhookListPage | WithdrawalDestinationListPage | WithdrawalListPage",
