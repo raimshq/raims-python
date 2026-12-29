@@ -67,9 +67,13 @@ class CreateCustomerRequest(_CreateCustomerRequestRequired, total=False):
     metadata: dict[str, str | None] | None
 
 class _CreatePaymentLinkRequestRequired(TypedDict):
-    charge_id: str
+    amount_cents: int
+    due_date: int
+    title: str
 
 class CreatePaymentLinkRequest(_CreatePaymentLinkRequestRequired, total=False):
+    description: str | None
+    external_reference: str | None
     success_redirect_url: None | str
     cancel_redirect_url: None | str
     payment_method_types: Sequence[Literal[1, 2]] | None
@@ -334,9 +338,13 @@ class ListDisputesParams(TypedDict, total=False):
     sort_order: Literal['asc', 'desc']
 
 class _CreatePaymentLinkParamsRequired(TypedDict):
-    charge_id: str
+    amount_cents: int
+    due_date: int
+    title: str
 
 class CreatePaymentLinkParams(_CreatePaymentLinkParamsRequired, total=False):
+    description: str | None
+    external_reference: str | None
     success_redirect_url: None | str
     cancel_redirect_url: None | str
     payment_method_types: Sequence[Literal[1, 2]] | None

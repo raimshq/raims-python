@@ -294,7 +294,7 @@ class PaymentLinksService:
         self._client = client
 
     def create(self, params: types.CreatePaymentLinkParams, *, options: RequestOptions | None = None) -> models.PaymentLink:
-        'Criar ou recuperar um link de pagamento'
+        'Criar link de pagamento'
         return self._client._request('CreatePaymentLink', path_params={}, params=params, options=options)
 
     def list(self, params: types.ListPaymentLinksParams | None = None, *, options: RequestOptions | None = None) -> ApiList[models.PaymentLink]:
@@ -318,7 +318,7 @@ class AsyncPaymentLinksService:
         self._client = client
 
     async def create(self, params: types.CreatePaymentLinkParams, *, options: RequestOptions | None = None) -> models.PaymentLink:
-        'Criar ou recuperar um link de pagamento'
+        'Criar link de pagamento'
         return await self._client._request('CreatePaymentLink', path_params={}, params=params, options=options)
 
     async def list(self, params: types.ListPaymentLinksParams | None = None, *, options: RequestOptions | None = None) -> AsyncApiList[models.PaymentLink]:

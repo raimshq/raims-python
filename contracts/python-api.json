@@ -11509,7 +11509,7 @@
         "kind": "method",
         "binding": "instance",
         "parameters": [],
-        "return": "str",
+        "return": "str | None",
         "decorators": []
       },
       "setter": null,
@@ -11702,7 +11702,7 @@
         "kind": "method",
         "binding": "instance",
         "parameters": [],
-        "return": "str",
+        "return": "str | None",
         "decorators": []
       },
       "setter": null,
@@ -23048,17 +23048,35 @@
         "total": false
       }
     },
+    "raims.types.CreatePaymentLinkParams.amount_cents": {
+      "kind": "field",
+      "annotation": "int",
+      "default": null,
+      "required": true
+    },
     "raims.types.CreatePaymentLinkParams.cancel_redirect_url": {
       "kind": "field",
       "annotation": "None | str",
       "default": null,
       "required": false
     },
-    "raims.types.CreatePaymentLinkParams.charge_id": {
+    "raims.types.CreatePaymentLinkParams.description": {
       "kind": "field",
-      "annotation": "str",
+      "annotation": "str | None",
+      "default": null,
+      "required": false
+    },
+    "raims.types.CreatePaymentLinkParams.due_date": {
+      "kind": "field",
+      "annotation": "int",
       "default": null,
       "required": true
+    },
+    "raims.types.CreatePaymentLinkParams.external_reference": {
+      "kind": "field",
+      "annotation": "str | None",
+      "default": null,
+      "required": false
     },
     "raims.types.CreatePaymentLinkParams.payment_method_types": {
       "kind": "field",
@@ -23072,6 +23090,12 @@
       "default": null,
       "required": false
     },
+    "raims.types.CreatePaymentLinkParams.title": {
+      "kind": "field",
+      "annotation": "str",
+      "default": null,
+      "required": true
+    },
     "raims.types.CreatePaymentLinkRequest": {
       "kind": "class",
       "bases": [
@@ -23083,17 +23107,35 @@
         "total": false
       }
     },
+    "raims.types.CreatePaymentLinkRequest.amount_cents": {
+      "kind": "field",
+      "annotation": "int",
+      "default": null,
+      "required": true
+    },
     "raims.types.CreatePaymentLinkRequest.cancel_redirect_url": {
       "kind": "field",
       "annotation": "None | str",
       "default": null,
       "required": false
     },
-    "raims.types.CreatePaymentLinkRequest.charge_id": {
+    "raims.types.CreatePaymentLinkRequest.description": {
       "kind": "field",
-      "annotation": "str",
+      "annotation": "str | None",
+      "default": null,
+      "required": false
+    },
+    "raims.types.CreatePaymentLinkRequest.due_date": {
+      "kind": "field",
+      "annotation": "int",
       "default": null,
       "required": true
+    },
+    "raims.types.CreatePaymentLinkRequest.external_reference": {
+      "kind": "field",
+      "annotation": "str | None",
+      "default": null,
+      "required": false
     },
     "raims.types.CreatePaymentLinkRequest.payment_method_types": {
       "kind": "field",
@@ -23106,6 +23148,12 @@
       "annotation": "None | str",
       "default": null,
       "required": false
+    },
+    "raims.types.CreatePaymentLinkRequest.title": {
+      "kind": "field",
+      "annotation": "str",
+      "default": null,
+      "required": true
     },
     "raims.types.CreateRefundParams": {
       "kind": "class",

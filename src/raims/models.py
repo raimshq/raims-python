@@ -1014,8 +1014,8 @@ class PaymentLink(ApiResource):
         return cast(str, self._get_field('id'))
 
     @property
-    def charge_id(self) -> str:
-        return cast(str, self._get_field('charge_id'))
+    def charge_id(self) -> str | None:
+        return cast(str | None, self._get_field('charge_id'))
 
     @property
     def url(self) -> str:
@@ -1051,8 +1051,8 @@ class PaymentLinkDetails(ApiResource):
         return cast(str, self._get_field('id'))
 
     @property
-    def charge_id(self) -> str:
-        return cast(str, self._get_field('charge_id'))
+    def charge_id(self) -> str | None:
+        return cast(str | None, self._get_field('charge_id'))
 
     @property
     def url(self) -> str:
