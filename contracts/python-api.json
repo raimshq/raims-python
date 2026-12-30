@@ -6002,6 +6002,249 @@
       "deleter": null,
       "readonly": true
     },
+    "raims.models.BoletoLimits": {
+      "kind": "class",
+      "bases": [
+        "raims._resource.ApiResource"
+      ],
+      "keywords": {},
+      "decorators": []
+    },
+    "raims.models.BoletoLimits.__getitem__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "name",
+          "kind": "positional_or_keyword",
+          "annotation": "str",
+          "default": null
+        }
+      ],
+      "return": "Any",
+      "decorators": []
+    },
+    "raims.models.BoletoLimits.__init__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "data",
+          "kind": "positional_or_keyword",
+          "annotation": "Mapping[str, Any]",
+          "default": null
+        },
+        {
+          "name": "last_response",
+          "kind": "keyword_only",
+          "annotation": "LastResponse | None",
+          "default": "None"
+        }
+      ],
+      "return": "None",
+      "decorators": []
+    },
+    "raims.models.BoletoLimits.__iter__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "Iterator[str]",
+      "decorators": []
+    },
+    "raims.models.BoletoLimits.__len__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "int",
+      "decorators": []
+    },
+    "raims.models.BoletoLimits.last_response": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "LastResponse | None",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoLimits.limits": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "BoletoMonthLimits | None",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoLimits.to_dict": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "dict[str, Any]",
+      "decorators": []
+    },
+    "raims.models.BoletoMonthLimits": {
+      "kind": "class",
+      "bases": [
+        "raims._resource.ApiResource"
+      ],
+      "keywords": {},
+      "decorators": []
+    },
+    "raims.models.BoletoMonthLimits.__getitem__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "name",
+          "kind": "positional_or_keyword",
+          "annotation": "str",
+          "default": null
+        }
+      ],
+      "return": "Any",
+      "decorators": []
+    },
+    "raims.models.BoletoMonthLimits.__init__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "data",
+          "kind": "positional_or_keyword",
+          "annotation": "Mapping[str, Any]",
+          "default": null
+        },
+        {
+          "name": "last_response",
+          "kind": "keyword_only",
+          "annotation": "LastResponse | None",
+          "default": "None"
+        }
+      ],
+      "return": "None",
+      "decorators": []
+    },
+    "raims.models.BoletoMonthLimits.__iter__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "Iterator[str]",
+      "decorators": []
+    },
+    "raims.models.BoletoMonthLimits.__len__": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "int",
+      "decorators": []
+    },
+    "raims.models.BoletoMonthLimits.consumed": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "int",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoMonthLimits.last_response": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "LastResponse | None",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoMonthLimits.month": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "str",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoMonthLimits.monthly_limit": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "int",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoMonthLimits.period_ends_at": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "int",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoMonthLimits.remaining": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "int",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoMonthLimits.reserved": {
+      "kind": "property",
+      "getter": {
+        "kind": "method",
+        "binding": "instance",
+        "parameters": [],
+        "return": "int",
+        "decorators": []
+      },
+      "setter": null,
+      "deleter": null,
+      "readonly": true
+    },
+    "raims.models.BoletoMonthLimits.to_dict": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [],
+      "return": "dict[str, Any]",
+      "decorators": []
+    },
     "raims.models.Charge": {
       "kind": "class",
       "bases": [
@@ -19169,6 +19412,20 @@
       "return": "models.FinancialDocument",
       "decorators": []
     },
+    "raims.services.AsyncChargesService.retrieve_boleto_limits": {
+      "kind": "async_method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "options",
+          "kind": "keyword_only",
+          "annotation": "RequestOptions | None",
+          "default": "None"
+        }
+      ],
+      "return": "models.BoletoLimits",
+      "decorators": []
+    },
     "raims.services.AsyncChargesService.retrieve_payment": {
       "kind": "async_method",
       "binding": "instance",
@@ -20927,6 +21184,20 @@
         }
       ],
       "return": "models.FinancialDocument",
+      "decorators": []
+    },
+    "raims.services.ChargesService.retrieve_boleto_limits": {
+      "kind": "method",
+      "binding": "instance",
+      "parameters": [
+        {
+          "name": "options",
+          "kind": "keyword_only",
+          "annotation": "RequestOptions | None",
+          "default": "None"
+        }
+      ],
+      "return": "models.BoletoLimits",
       "decorators": []
     },
     "raims.services.ChargesService.retrieve_payment": {
