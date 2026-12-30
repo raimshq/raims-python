@@ -144,6 +144,36 @@ class BalanceForecast(ApiResource):
     def updated_at(self) -> int | None:
         return cast(int | None, self._get_field('updated_at'))
 
+class BoletoLimits(ApiResource):
+    @property
+    def limits(self) -> BoletoMonthLimits | None:
+        return cast(BoletoMonthLimits | None, self._get_field('limits'))
+
+class BoletoMonthLimits(ApiResource):
+    @property
+    def month(self) -> str:
+        return cast(str, self._get_field('month'))
+
+    @property
+    def monthly_limit(self) -> int:
+        return cast(int, self._get_field('monthly_limit'))
+
+    @property
+    def reserved(self) -> int:
+        return cast(int, self._get_field('reserved'))
+
+    @property
+    def consumed(self) -> int:
+        return cast(int, self._get_field('consumed'))
+
+    @property
+    def remaining(self) -> int:
+        return cast(int, self._get_field('remaining'))
+
+    @property
+    def period_ends_at(self) -> int:
+        return cast(int, self._get_field('period_ends_at'))
+
 class Charge(ApiResource):
     @property
     def id(self) -> str:

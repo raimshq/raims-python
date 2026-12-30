@@ -141,6 +141,10 @@ class ChargesService:
         'Baixar boleto'
         return self._client._request('GetChargeBoleto', path_params={'id': id}, params=None, options=options)
 
+    def retrieve_boleto_limits(self, *, options: RequestOptions | None = None) -> models.BoletoLimits:
+        'Consultar cota mensal de boleto'
+        return self._client._request('GetBoletoLimits', path_params={}, params=None, options=options)
+
     def create_refund(self, id: str, params: types.CreateRefundParams, *, options: RequestOptions | None = None) -> models.Refund:
         'Solicitar estorno'
         return self._client._request('CreateRefund', path_params={'id': id}, params=params, options=options)
@@ -192,6 +196,10 @@ class AsyncChargesService:
     async def retrieve_boleto(self, id: str, *, options: RequestOptions | None = None) -> models.FinancialDocument:
         'Baixar boleto'
         return await self._client._request('GetChargeBoleto', path_params={'id': id}, params=None, options=options)
+
+    async def retrieve_boleto_limits(self, *, options: RequestOptions | None = None) -> models.BoletoLimits:
+        'Consultar cota mensal de boleto'
+        return await self._client._request('GetBoletoLimits', path_params={}, params=None, options=options)
 
     async def create_refund(self, id: str, params: types.CreateRefundParams, *, options: RequestOptions | None = None) -> models.Refund:
         'Solicitar estorno'
